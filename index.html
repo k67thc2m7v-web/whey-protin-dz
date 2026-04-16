@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZ Whey - المكملات الغذائية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============ رأس الصفحة ============ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon"> dz </span>
+                    <div class="logo-text">
+                        <h1>DZ Whey</h1>
+                        <p>المكملات الغذائية</p>
+                    </div>
+                </div>
+
+                <nav class="nav-desktop">
+                    <a href="#home">الرئيسية</a>
+                    <a href="#products">المنتجات</a>
+                    <a href="#about">عن الموقع</a>
+                    <a href="#contact">التواصل</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        🛒 <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                </div>
+            </div>
+
+            <!-- القائمة المحمولة -->
+            <nav class="nav-mobile" id="navMobile" style="display: none;">
+                <a href="#home">الرئيسية</a>
+                <a href="#products">المنتجات</a>
+                <a href="#about">عن الموقع</a>
+                <a href="#contact">التواصل</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ القسم الرئيسي (Hero) ============ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>صحتك أولويتنا</h2>
+                <p>اكتشف أفضل المكملات الغذائية الطبيعية والعالية الجودة لدعم صحتك وتحسين نمط حياتك</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">تسوق الآن</button>
+                    <button class="btn btn-secondary">تعرف أكثر</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663556834596/Da7hroYqctVww7cjqyrHY5/hero-supplements.png" alt="المكملات الغذائية">
+            </div>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="stats">
+            <div class="stat">
+                <h3>500+</h3>
+                <p>منتج متوفر</p>
+            </div>
+            <div class="stat">
+                <h3>10K+</h3>
+                <p>عميل راضي</p>
+            </div>
+            <div class="stat">
+                <h3>24/7</h3>
+                <p>خدمة العملاء</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ البحث والتصفية ============ -->
+    <section class="search-section">
+        <div class="container">
+            <input type="text" id="searchInput" placeholder="ابحث عن المنتجات..." class="search-input" onkeyup="filterProducts()">
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterByCategory('الكل')">الكل</button>
+                <button class="filter-btn" onclick="filterByCategory('البروتينات')">البروتينات</button>
+                <button class="filter-btn" onclick="filterByCategory('الفيتامينات')">الفيتامينات</button>
+                <button class="filter-btn" onclick="filterByCategory('الدهون الصحية')">الدهون الصحية</button>
+                <button class="filter-btn" onclick="filterByCategory('الأحماض الأمينية')">الأحماض الأمينية</button>
+                <button class="filter-btn" onclick="filterByCategory('الأداء الرياضي')">الأداء الرياضي</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ قسم المنتجات ============ -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2>جميع المنتجات</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- سيتم ملء المنتجات من JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ قسم الميزات ============ -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2>لماذا تختار DZ Whey؟</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>توصيل سريع</h3>
+                    <p>توصيل إلى جميع أنحاء الجزائر في 24-48 ساعة</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">✅</div>
+                    <h3>منتجات معتمدة</h3>
+                    <p>جميع المنتجات معتمدة وأصلية 100%</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💬</div>
+                    <h3>دعم العملاء</h3>
+                    <p>خدمة عملاء متاحة 24/7 لمساعدتك</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>ضمان الجودة</h3>
+                    <p>ضمان استرجاع الأموال إذا لم تكن راضياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ قسم الشهادات ============ -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>آراء عملائنا</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"منتجات ممتازة وخدمة عملاء رائعة. التوصيل كان سريع جداً."</p>
+                    <div class="testimonial-author">
+                        <span class="avatar">👨‍💼</span>
+                        <div>
+                            <strong>أحمد محمد</strong>
+                            <small>عميل</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"أنا راضية جداً عن جودة المنتجات والأسعار المنافسة."</p>
+                    <div class="testimonial-author">
+                        <span class="avatar">👩‍💼</span>
+                        <div>
+                            <strong>فاطمة علي</strong>
+                            <small>عميلة</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"أفضل موقع للمكملات الغذائية في الجزائر. سأشتري منهم مرة أخرى."</p>
+                    <div class="testimonial-author">
+                        <span class="avatar">👨‍🦱</span>
+                        <div>
+                            <strong>محمود حسن</strong>
+                            <small>عميل</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ التذييل ============ -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>DZ Whey</h3>
+                    <p>متجر موثوق متخصص في بيع أفضل المكملات الغذائية عالية الجودة بأسعار منافسة في الجزائر.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                        <li><a href="#about">عن الموقع</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li>📞 +213 657 846 520</li>
+                        <li>📧 info@dz-whey.com</li>
+                        <li>📍 الجزائر - الجزائر العاصمة</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#">f</a>
+                        <a href="#">📷</a>
+                        <a href="#">𝕏</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DZ Whey. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ نافذة السلة ============ -->
+    <div class="cart-modal" id="cartModal" style="display: none;">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>سلة التسوق</h2>
+                <button onclick="toggleCart()" class="close-btn">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">السلة فارغة</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>الإجمالي:</strong>
+                    <span id="cartTotal">0 د.ج</span>
+                </div>
+                <button class="btn btn-primary" onclick="sendOrderToWhatsApp()">إرسال الطلبية عبر WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ نافذة التقييمات ============ -->
+    <div class="modal" id="reviewsModal" style="display: none;">
+        <div class="modal-content">
+            <button onclick="closeReviewsModal()" class="close-btn">✕</button>
+            <h2>التقييمات والمراجعات</h2>
+            <div id="reviewsContainer"></div>
+        </div>
+    </div>
+
+    <!-- ============ زر WhatsApp العائم ============ -->
+    <button class="whatsapp-btn" onclick="openWhatsAppMenu()">💬</button>
+    <div class="whatsapp-menu" id="whatsappMenu" style="display: none;">
+        <a href="https://wa.me/213657846520?text=السلام عليكم، أريد الاستفسار عن المنتجات" target="_blank">الاستفسار عن المنتجات</a>
+        <a href="https://wa.me/213657846520?text=السلام عليكم، أريد معرفة أسعار الشحن" target="_blank">أسعار الشحن</a>
+        <a href="https://wa.me/213657846520?text=السلام عليكم، أريد تتبع طلبيتي" target="_blank">تتبع الطلبية</a>
+        <a href="https://wa.me/213657846520?text=السلام عليكم، لدي سؤال عام" target="_blank">سؤال عام</a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
